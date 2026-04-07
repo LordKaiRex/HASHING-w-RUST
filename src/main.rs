@@ -1,4 +1,5 @@
 use sha2::{Sha256, Digest};
+use std::fs;
 
 fn main() {
 
@@ -41,6 +42,15 @@ println!("\n=== Experimenting ===");
     }
 
 	demonstrate_determinism();
+
+	//hashing the contents of a file
+	let contents = fs::read_to_string("test.txt")
+	.expect("Failed to read file!");
+	
+	let hash = calculate_hash("&contents");
+
+	println!("File hash: {}", hash);
+
 
 }
 

@@ -1,0 +1,40 @@
+use sha2::{sha256, Digest};
+
+fn main() {
+
+let data = "Hello, Blockchain!";
+let hash = calculate_hash(data);
+
+println!("Data:{}", data);
+
+println!("SHA-256 Hash: {}", hash);
+
+let hash2 = calculate_hash(data);
+
+println!("\nHashing again...");
+println!("Hash 2: {}", hash2);
+println!("Hashes match: {}", hash == hash2);
+
+let different_data = "Hello, Blockchain?";
+let different_hash = calculate_hash(different_data);
+
+println!("\n--- Small Change, Big Difference ---");
+println!("Original: {}", data);
+println!("Hash: {}", hash);
+println!("\nChanged: {}", different_data);
+println!("Hash: {}", different_hash);
+println!("Are they equal? {}", hash == different_hash);
+
+}
+
+fn calculate_hash(data: &str) -> String {
+
+let mut hasher = Sha256::new();
+
+hasher.update(data.as_bytes());
+
+let result = hasher.finalize();
+
+hex::encode(result);
+
+}
