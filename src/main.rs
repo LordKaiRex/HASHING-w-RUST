@@ -96,6 +96,28 @@ impl Blockchain {
 
     }
 
+    fn add_block(&mut self, data: String){
+
+        let previous_block = self.blocks.last().unwrap();
+
+        println!("\nAdding new block...");
+        println!("Previous block hash: {}", &previous_block.hash[..16]);
+
+        let new_block = Block::new(
+            previous_block.index + 1, 
+            data, 
+            previous_block.hash.clone(),
+        );
+
+        println!("New block created: ");
+        new_block.display();
+
+        self.blocks.push(new_block);
+
+                println!("✓ Block added to blockchain!");
+
+    }
+
 }
 
 fn main() {
